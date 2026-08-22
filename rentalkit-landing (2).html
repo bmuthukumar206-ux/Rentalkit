@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RentalKit — Free Rental Management Software for Your First 10 Customers</title>
+<style>
+  :root{
+    --ink:#1a1a2e;
+    --ink-soft:#565973;
+    --bg:#f7f7fb;
+    --card:#ffffff;
+    --accent:#4f46e5;
+    --accent-dark:#3730a3;
+    --accent-soft:#ecebfc;
+    --danger:#e2574c;
+    --danger-dark:#b23b32;
+    --danger-soft:#fbe7e4;
+    --gold:#c9942e;
+    --gold-soft:#fbf1da;
+    --line:#e7e7f0;
+    --wa:#22a559;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px;}
+
+  /* Header */
+  header{
+    background:var(--card);
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:50;
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px; max-width:1040px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; color:var(--ink);}
+  .brand-mark{
+    width:34px; height:34px; border-radius:9px;
+    background:linear-gradient(135deg, var(--accent), var(--accent-dark));
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:16px; font-weight:800;
+  }
+  .nav-cta{
+    background:var(--wa); color:#fff; padding:10px 18px; border-radius:999px;
+    font-weight:700; font-size:14px; text-decoration:none; white-space:nowrap;
+    display:flex; align-items:center; gap:8px;
+  }
+
+  /* Hero */
+  .hero{
+    padding:56px 0 40px;
+    text-align:center;
+  }
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--gold-soft); color:var(--gold);
+    border:1px solid #f0deac;
+    padding:8px 16px; border-radius:999px;
+    font-weight:700; font-size:13px; letter-spacing:.02em;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(28px, 4.4vw, 44px);
+    line-height:1.15;
+    margin:0 0 16px;
+    font-weight:800;
+    color:var(--ink);
+  }
+  .hero h1 span{color:var(--accent);}
+  .hero p.sub{
+    font-size:17px; color:var(--ink-soft);
+    max-width:620px; margin:0 auto 30px;
+  }
+  .trades{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:8px;
+    margin-bottom:34px;
+  }
+  .trade-pill{
+    background:var(--card); border:1px solid var(--line);
+    padding:6px 14px; border-radius:999px; font-size:13px; color:var(--ink-soft);
+  }
+
+  /* Offer box */
+  .offer{
+    background:linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color:#fff;
+    border-radius:20px;
+    padding:36px 28px;
+    max-width:760px;
+    margin:0 auto 8px;
+    box-shadow:0 16px 40px -18px rgba(55,48,163,.55);
+  }
+  .offer h2{margin:0 0 10px; font-size:24px; font-weight:800;}
+  .offer p{margin:0 0 20px; color:#e2e0fb; font-size:15px;}
+  .offer-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+    margin-bottom:22px;
+  }
+  .offer-item{
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:12px; padding:14px 12px;
+    font-size:13.5px; font-weight:600;
+  }
+  .offer-item .n{display:block; font-size:22px; font-weight:800; margin-bottom:4px;}
+  .cta-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--wa); color:#fff; text-decoration:none;
+    padding:15px 30px; border-radius:999px; font-weight:800; font-size:16px;
+    box-shadow:0 10px 24px -10px rgba(34,165,89,.6);
+  }
+  .cta-sub{margin-top:12px; font-size:12.5px; color:#d6d3f7;}
+
+  /* Sections */
+  section{padding:52px 0;}
+  .section-head{text-align:center; max-width:600px; margin:0 auto 34px;}
+  .section-head .eyebrow{
+    color:var(--accent); font-weight:800; font-size:12.5px;
+    letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; display:block;
+  }
+  .section-head h2{font-size:clamp(22px,3vw,30px); margin:0 0 10px; font-weight:800;}
+  .section-head p{color:var(--ink-soft); font-size:15px; margin:0;}
+
+  /* Problem / Solution */
+  .ps-row{
+    display:grid; grid-template-columns:1fr 40px 1fr;
+    align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+  .ps-card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:16px 18px; font-size:14px;
+  }
+  .ps-card.problem{border-left:4px solid var(--danger);}
+  .ps-card.solution{border-left:4px solid var(--accent);}
+  .ps-card .tag{
+    display:block; font-size:11px; font-weight:800; letter-spacing:.05em;
+    text-transform:uppercase; margin-bottom:6px;
+  }
+  .ps-card.problem .tag{color:var(--danger-dark);}
+  .ps-card.solution .tag{color:var(--accent);}
+  .ps-card p{margin:0; color:var(--ink); line-height:1.45;}
+  .ps-arrow{
+    text-align:center; font-size:18px; color:var(--ink-soft); font-weight:800;
+  }
+  .impact-band{
+    background:var(--accent-soft); border:1px solid #d9d5f9; border-radius:16px;
+    padding:22px 24px; text-align:center; margin-top:8px;
+  }
+  .impact-band p{margin:0; font-size:14.5px; color:var(--accent-dark); font-weight:600;}
+
+  .features{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;
+  }
+  .feature-card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:22px 20px;
+  }
+  .feature-card .icon{
+    width:42px; height:42px; border-radius:11px;
+    background:var(--accent-soft); color:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px; margin-bottom:14px;
+  }
+  .feature-card h3{margin:0 0 8px; font-size:15.5px; font-weight:700;}
+  .feature-card p{margin:0; font-size:13.5px; color:var(--ink-soft);}
+
+  /* How it works */
+  .steps{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  }
+  .step{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:24px 20px; text-align:center; position:relative;
+  }
+  .step .num{
+    width:32px; height:32px; border-radius:50%;
+    background:var(--accent); color:#fff; font-weight:800; font-size:14px;
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 14px;
+  }
+  .step h3{margin:0 0 8px; font-size:15.5px; font-weight:700;}
+  .step p{margin:0; font-size:13.5px; color:var(--ink-soft);}
+
+  .support-band{
+    background:var(--gold-soft); border:1px solid #f0deac; border-radius:16px;
+    padding:24px 26px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .support-band .icon{font-size:28px;}
+  .support-band h3{margin:0 0 4px; font-size:16px; font-weight:800; color:var(--ink);}
+  .support-band p{margin:0; font-size:13.5px; color:var(--ink-soft);}
+
+  /* Final CTA */
+  .final-cta{
+    text-align:center; background:linear-gradient(135deg, var(--accent-dark) 0%, #241d70 100%); color:#fff;
+    border-radius:22px; padding:46px 24px;
+  }
+  .final-cta h2{font-size:clamp(22px,3.4vw,30px); margin:0 0 12px; font-weight:800;}
+  .final-cta p{color:#d3d0f3; margin:0 0 26px; font-size:15px;}
+  .final-cta .cta-btn{font-size:17px;}
+  .spots-left{
+    display:inline-block; margin-top:16px; font-size:12.5px; color:#a8a4d9;
+  }
+
+  footer{
+    padding:30px 0 40px; text-align:center; color:var(--ink-soft); font-size:13px;
+  }
+
+  @media (max-width:760px){
+    .offer-grid{grid-template-columns:1fr;}
+    .features{grid-template-columns:1fr 1fr;}
+    .steps{grid-template-columns:1fr;}
+    .nav-cta span.long{display:none;}
+    .ps-row{grid-template-columns:1fr; gap:0;}
+    .ps-arrow{display:none;}
+    .ps-card.solution{margin-top:8px;}
+  }
+  @media (max-width:480px){
+    .features{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><span class="brand-mark">RK</span> RentalKit</div>
+    <a class="nav-cta" href="https://wa.me/918098463224?text=Hi%20RentalKit%2C%20I%27d%20like%20to%20claim%20one%20of%20the%20first%2010%20free%20spots%20for%20my%20rental%20business." target="_blank" rel="noopener">
+      💬 <span class="long">Chat on WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge">🎁 Free for our first 10 customers</span>
+      <h1>Run your rental business online —<br><span>without the chaos of spreadsheets and calls</span></h1>
+      <p class="sub">RentalKit is simple, image-based rental management software built for real rental shops — no tech skills needed. We're onboarding our first 10 customers completely free, with full setup and ongoing support included.</p>
+
+      <div class="trades">
+        <span class="trade-pill">💍 Jewellery Rental</span>
+        <span class="trade-pill">📷 Camera Rental</span>
+        <span class="trade-pill">🚗 Vehicle Rental</span>
+        <span class="trade-pill">🎈 Decoration Rental</span>
+        <span class="trade-pill">🪑 Table &amp; Chair Rental</span>
+        <span class="trade-pill">📦 Any Equipment Rental</span>
+      </div>
+
+      <div class="offer">
+        <h2>Founding Customer Offer</h2>
+        <p>Available to the first 10 rental businesses only. No cost, no catches.</p>
+        <div class="offer-grid">
+          <div class="offer-item"><span class="n">₹0</span>Software cost</div>
+          <div class="offer-item"><span class="n">₹0</span>Setup &amp; onboarding</div>
+          <div class="offer-item"><span class="n">∞</span>Ongoing support</div>
+        </div>
+        <a class="cta-btn" href="https://wa.me/918098463224?text=Hi%20RentalKit%2C%20I%27d%20like%20to%20claim%20one%20of%20the%20first%2010%20free%20spots%20for%20my%20rental%20business." target="_blank" rel="noopener">
+          💬 Claim Your Free Spot on WhatsApp
+        </a>
+        <div class="cta-sub">Message +91 80984 63224 — we'll set up your catalog and get you live.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why rental shops need this</span>
+        <h2>The problems every rental business quietly deals with</h2>
+        <p>Most rental shops still run on notebooks, WhatsApp chats, and memory. It works — until it doesn't.</p>
+      </div>
+
+      <div class="ps-row">
+        <div class="ps-card problem"><span class="tag">The problem</span><p>Orders are tracked across notebooks, Excel, and WhatsApp — nobody has one clear picture of what's happening.</p></div>
+        <div class="ps-arrow">→</div>
+        <div class="ps-card solution"><span class="tag">With RentalKit</span><p>Every order, customer, and payment lives in one simple system your whole team can see and use.</p></div>
+      </div>
+
+      <div class="ps-row">
+        <div class="ps-card problem"><span class="tag">The problem</span><p>An item gets promised to two customers on the same date — double bookings damage trust and cost you sales.</p></div>
+        <div class="ps-arrow">→</div>
+        <div class="ps-card solution"><span class="tag">With RentalKit</span><p>Stock is automatically reserved per order, so double bookings and false commitments simply can't happen.</p></div>
+      </div>
+
+      <div class="ps-row">
+        <div class="ps-card problem"><span class="tag">The problem</span><p>Customers can only order by calling or visiting the shop — you're invisible to anyone searching online.</p></div>
+        <div class="ps-arrow">→</div>
+        <div class="ps-card solution"><span class="tag">With RentalKit</span><p>A customer-facing web store lets people browse your catalog and book themselves, growing your online presence.</p></div>
+      </div>
+
+      <div class="ps-row">
+        <div class="ps-card problem"><span class="tag">The problem</span><p>A returned item comes back damaged and it turns into a dispute — there's no proof of its condition before rental.</p></div>
+        <div class="ps-arrow">→</div>
+        <div class="ps-card solution"><span class="tag">With RentalKit</span><p>Before-and-after condition photos and customer proof are captured and stored against every order.</p></div>
+      </div>
+
+      <div class="ps-row">
+        <div class="ps-card problem"><span class="tag">The problem</span><p>GST invoices, delivery challans, and shipping labels are made by hand — slow, error-prone, and easy to forget.</p></div>
+        <div class="ps-arrow">→</div>
+        <div class="ps-card solution"><span class="tag">With RentalKit</span><p>GST invoices, challans, and shipping labels are generated as ready PDFs in one click.</p></div>
+      </div>
+
+      <div class="ps-row">
+        <div class="ps-card problem"><span class="tag">The problem</span><p>Late returns get forgotten until a customer walks in — no reminders sent, no consistent late-fee rule applied.</p></div>
+        <div class="ps-arrow">→</div>
+        <div class="ps-card solution"><span class="tag">With RentalKit</span><p>Automatic WhatsApp reminders and configurable late-return rules recover lost revenue without awkward calls.</p></div>
+      </div>
+
+      <div class="ps-row">
+        <div class="ps-card problem"><span class="tag">The problem</span><p>Nobody knows, at a glance, what's available, on rent, in transit, under repair, or already booked for later.</p></div>
+        <div class="ps-arrow">→</div>
+        <div class="ps-card solution"><span class="tag">With RentalKit</span><p>Real-time inventory shows exactly what's available, out, in transit, or in repair — and when it's due back.</p></div>
+      </div>
+
+      <div class="impact-band">
+        <p>The result: fewer disputes, no double bookings, faster billing, and a shop that can finally take orders online — without hiring a tech team to manage it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Everything included</span>
+        <h2>One system for your entire rental operation</h2>
+        <p>Built for shop owners, not IT teams. If you can use WhatsApp, you can use RentalKit.</p>
+      </div>
+      <div class="features">
+        <div class="feature-card">
+          <div class="icon">🌐</div>
+          <h3>Customer-facing web store</h3>
+          <p>Let customers browse and place orders themselves online — boosts your visibility and online presence.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🖼️</div>
+          <h3>Image-based order management</h3>
+          <p>Simple, few-click order screens with a photo catalog — easy even without digital experience.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">💰</div>
+          <h3>Payments &amp; deposits</h3>
+          <p>Advance payments, security deposits, discounts, and tax handled automatically on every order.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📊</div>
+          <h3>Real-time inventory tracking</h3>
+          <p>See what's available, on rent, in transit, or under repair — and when stock is due back.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🚫</div>
+          <h3>No double bookings</h3>
+          <p>Quantity is reserved automatically per order, preventing double bookings and false commitments.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📸</div>
+          <h3>Condition &amp; proof capture</h3>
+          <p>Record asset condition before and after rental, and store customer ID/proof against each order.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📱</div>
+          <h3>WhatsApp reminders</h3>
+          <p>Automatic WhatsApp notifications and return reminders keep customers informed without manual calls.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📈</div>
+          <h3>Full reporting</h3>
+          <p>Orders, revenue, customers, stock, and tax reports whenever you need them.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🧾</div>
+          <h3>GST invoices &amp; documents</h3>
+          <p>One-click GST invoice, delivery challan, and shipping label PDF generation.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">⏰</div>
+          <h3>Configurable late-return billing</h3>
+          <p>Set your own rules for late-return charges — applied automatically, no awkward conversations.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🗣️</div>
+          <h3>Tamil &amp; English support</h3>
+          <p>Use the software comfortably in the language your team is most fluent in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>From WhatsApp message to live in days</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Message us</h3>
+          <p>Ping +91 80984 63224 on WhatsApp to claim one of the 10 free spots.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>We set you up</h3>
+          <p>We handle onboarding — loading your catalog, pricing, and rules — and train your team, at no cost.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Go live, with support</h3>
+          <p>Start taking orders online with ongoing support whenever you need it — free, for being an early customer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="support-band">
+        <div class="icon">🤝</div>
+        <div>
+          <h3>Real support, not just software</h3>
+          <p>As one of our first 10 customers, you get hands-on onboarding help plus ongoing support for as long as you need it — direct on WhatsApp, in Tamil or English.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="final-cta">
+        <h2>Only 10 free spots — reserve yours today</h2>
+        <p>Whether you rent jewellery, cameras, vehicles, decoration items, or tables and chairs — if you manage rentals, RentalKit is built for you.</p>
+        <a class="cta-btn" href="https://wa.me/918098463224?text=Hi%20RentalKit%2C%20I%27d%20like%20to%20claim%20one%20of%20the%20first%2010%20free%20spots%20for%20my%20rental%20business." target="_blank" rel="noopener">
+          💬 Message +91 80984 63224 on WhatsApp
+        </a>
+        <div class="spots-left">Limited to the first 10 rental businesses who sign up.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    RentalKit — Rental management software for equipment &amp; asset rental businesses.<br>
+    WhatsApp: +91 80984 63224
+  </div>
+</footer>
+
+</body>
+</html>
